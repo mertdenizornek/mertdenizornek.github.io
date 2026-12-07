@@ -5,6 +5,10 @@ import { HowIWork } from "./how-i-work";
 import { SkillsTools } from "./skills-tools";
 import { SelfDevelopment } from "./self-development";
 
+const contactEmail = "periquitas44@gmail.com";
+const contactPhone = "+905319232697";
+const linkedInUrl = "https://www.linkedin.com/in/mertdenizornek/";
+
 type Game = {
   number: string;
   slug: string;
@@ -179,9 +183,9 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
   return (
     <main>
       <header className="topbar">
-        <a className="wordmark" href={gddOnly ? "/#top" : "#top"} aria-label="Anıl Atlı — back to top">
-          <span>AA</span>
-          <strong>ANIL ATLI<small>GAME DESIGNER</small></strong>
+        <a className="wordmark" href={gddOnly ? "/#top" : "#top"} aria-label="Mert Deniz Örnek — back to top">
+          <span>MD</span>
+          <strong>Mert Deniz Örnek<small>GAME DESIGNER</small></strong>
         </a>
         <nav id="primary-navigation" className={menuOpen ? "open" : ""} aria-label="Primary navigation">
           <a className="gdd-nav-link" href="/gdd" onClick={() => setMenuOpen(false)}>
@@ -204,18 +208,18 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
       {!gddOnly && <>
       <section className="profile-strip" id="top" aria-labelledby="intro-title">
         <div className="profile-strip-copy">
-          <h1 id="intro-title">ANIL<br /><em>ATLI</em></h1>
+          <h1 id="intro-title" lang="tr">Mert<br /><em>Deniz Örnek</em></h1>
           <p>Game designer with 3+ years of experience, turning simple interactions into readable systems, satisfying decisions, and games built to scale.</p>
           <div className="profile-actions">
             <a href="#games">View selected work <b>↓</b></a>
-            <a href="https://www.linkedin.com/in/anilatli/" target="_blank" rel="noreferrer">LinkedIn <b>↗</b></a>
+            <a href={linkedInUrl} target="_blank" rel="noreferrer">LinkedIn <b>↗</b></a>
           </div>
         </div>
         <div className="profile-strip-person">
-          <div className="profile-portrait"><img src="/anil-atli-profile.jpg" alt="Anıl Atlı" /></div>
+          <div className="profile-portrait"><img src="/anil-atli-profile.jpg" alt="" /></div>
           <div className="profile-strip-contact" aria-label="Contact information">
-            <a href="mailto:mr.atli.anil@gmail.com"><small>EMAIL</small><strong>mr.atli.anil@gmail.com</strong></a>
-            <a href="tel:+905319578411"><small>PHONE</small><strong>0531 957 84 11</strong></a>
+            <a href={`mailto:${contactEmail}`}><small>EMAIL</small><strong>{contactEmail}</strong></a>
+            <a href={`tel:${contactPhone}`}><small>PHONE</small><strong>{contactPhone}</strong></a>
             <span className="profile-location"><small>BASED IN</small><strong>ISTANBUL, TÜRKİYE</strong></span>
           </div>
         </div>
@@ -600,10 +604,10 @@ export function Portfolio({ gddOnly = false }: { gddOnly?: boolean }) {
       <footer id="contact">
         <div className="contact-top"><span>CONTACT</span><span>OPEN TO SELECTED OPPORTUNITIES</span></div>
         <h2>LET’S MAKE<br /><em>SOMETHING PLAYABLE.</em></h2>
-        <a className="email" href="mailto:mr.atli.anil@gmail.com"><span>mr.atli.anil@gmail.com</span><b>↗</b></a>
+        <a className="email" href={`mailto:${contactEmail}`}><span>{contactEmail}</span><b>↗</b></a>
         <div className="footer-row">
-          <span>© 2026 ANIL ATLI</span>
-          <div><a href="https://www.linkedin.com/in/anilatli/" target="_blank" rel="noreferrer">LINKEDIN</a></div>
+          <span>© 2026 Mert Deniz Örnek</span>
+          <div><a href={linkedInUrl} target="_blank" rel="noreferrer">LINKEDIN</a></div>
           <a href="#top">BACK TO TOP ↑</a>
         </div>
       </footer>

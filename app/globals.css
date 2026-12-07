@@ -679,11 +679,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-
 .profile-strip-copy { max-width: 870px; }
 .profile-strip-copy h1 {
   margin: clamp(28px, 5vh, 58px) 0 30px;
-  font-size: clamp(80px, 11vw, 176px);
+  font-size: clamp(52px, 8.2vw, 134px);
   font-weight: 700;
   line-height: .86;
   letter-spacing: -.055em;
   font-optical-sizing: auto;
+  text-transform: uppercase;
 }
 .profile-strip-copy h1 em { color: var(--lime); font-style: normal; }
 .profile-strip-copy > p {
@@ -1430,7 +1431,7 @@ footer h2 { font-weight: 680; }
     grid-template-rows: auto auto;
     gap: 48px 28px;
   }
-  .profile-strip-copy h1 { font-size: clamp(72px, 14vw, 122px); line-height: .87; letter-spacing: -.05em; }
+  .profile-strip-copy h1 { font-size: clamp(46px, 8.2vw, 74px); line-height: .87; letter-spacing: -.05em; }
   .profile-strip-person { width: 100%; }
   .profile-strip-contact { grid-template-columns: 1fr; }
   .profile-strip-contact .profile-location { grid-column: 1; }
@@ -1453,7 +1454,7 @@ footer h2 { font-weight: 680; }
     grid-template-columns: minmax(0, 1fr);
     gap: 34px;
   }
-  .profile-strip-copy h1 { margin: 30px 0 24px; font-size: clamp(64px, 21vw, 104px); line-height: .88; letter-spacing: -.045em; }
+  .profile-strip-copy h1 { margin: 30px 0 24px; font-size: clamp(43px, 14.5vw, 82px); line-height: .88; letter-spacing: -.045em; }
   .profile-strip-copy > p { font-size: 16px; }
   .profile-strip-person { justify-self: start; }
   .profile-portrait { aspect-ratio: 4 / 4.4; border-radius: 24px; }
