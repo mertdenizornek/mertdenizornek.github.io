@@ -7,7 +7,7 @@ type Gallery = {
   layout?: "portraits" | "wide" | "logos";
   description?: ReactNode[];
   bubbles?: boolean;
-  images: [alt: string, width: number, height: number, extension?: "svg" | "png"][];
+  images: [alt: string, width: number, height: number, extension?: "svg" | "png" | "jpg"][];
 };
 
 const galleries: Gallery[] = [
@@ -166,12 +166,13 @@ const galleries: Gallery[] = [
     layout: "logos",
     bubbles: true,
     description: [
-      <>I have worked with <strong>Rollic</strong> and <strong>Voodoo</strong> across prototyping, market testing, soft launch, live operations, and global launch.</>,
+      <>I have worked with <strong>Rollic</strong>, <strong>Voodoo</strong>, and <strong>Lion Studios</strong> across prototyping, market testing, soft launch, live operations, and global launch.</>,
       <>Publisher collaboration has made me comfortable working with <strong>product, marketing, user acquisition, analytics</strong>, and <strong>economy teams</strong> across different strategies and goals.</>,
     ],
     images: [
       ["Voodoo", 320, 180, "svg"],
       ["Rollic", 320, 180, "svg"],
+      ["Lion Studios", 866, 650, "jpg"],
     ],
   },
 ];

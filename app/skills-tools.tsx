@@ -7,10 +7,7 @@ const tools = [
   { name: "AppMagic", icon: "appmagic.png" },
   { name: "Sensor Tower", icon: "sensortower.svg" },
   { name: "MyStoreSpy", icon: "mystorespy.png" },
-  { name: "Lumos AI", icon: "lumos.png" },
   { name: "Unity", icon: "unity.svg" },
-  { name: "C#", icon: "csharp.svg" },
-  { name: "Java", icon: "java.svg" },
   { name: "Custom Level Design Tools", icon: "level-design.svg", custom: true },
 ];
 
