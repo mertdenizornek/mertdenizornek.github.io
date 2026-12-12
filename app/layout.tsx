@@ -14,9 +14,9 @@ export const metadata: Metadata = {
   title,
   description,
   icons: {
-    icon: [{ url: "/anil-atli-favicon.png", type: "image/png", sizes: "128x128" }],
-    shortcut: "/anil-atli-favicon.png",
-    apple: [{ url: "/anil-atli-favicon.png", type: "image/png", sizes: "128x128" }],
+    icon: [{ url: "/board-game.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/board-game.png",
+    apple: [{ url: "/board-game.png", type: "image/png", sizes: "512x512" }],
   },
   openGraph: {
     title,
