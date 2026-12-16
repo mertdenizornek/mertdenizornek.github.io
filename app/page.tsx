@@ -8,6 +8,7 @@ import { SelfDevelopment } from "./self-development";
 const contactEmail = "periquitas44@gmail.com";
 const contactPhone = "+905319232697";
 const linkedInUrl = "https://www.linkedin.com/in/mertdenizornek/";
+const portfolioUrl = "https://www.behance.net/gallery/258006177/Game-Design-Portfolio-Mert-Deniz-OErnek-2026";
 
 type Game = {
   number: string;
@@ -128,6 +129,7 @@ const experience = [
     roles: [
       {
         title: "Team Lead",
+        icon: "/experience/role-icons/best-employee.png",
         start: { label: "OCT 2025", date: "2025-10" },
         end: { label: "NOV 2026", date: "2026-11" },
         paragraphs: [
@@ -137,6 +139,7 @@ const experience = [
       },
       {
         title: "Senior Game Designer & Product Manager",
+        icon: "/experience/role-icons/puzzle.png",
         start: { label: "JUN 2024", date: "2024-06" },
         end: { label: "SEP 2025", date: "2025-09" },
         paragraphs: [
@@ -163,6 +166,7 @@ const experience = [
     roles: [
       {
         title: "Game Designer / Product Owner",
+        icon: "/experience/role-icons/experiment.png",
         start: { label: "APR 2023", date: "2023-04" },
         end: { label: "MAY 2024", date: "2024-05" },
         paragraphs: [
@@ -172,6 +176,7 @@ const experience = [
       },
       {
         title: "Game Designer",
+        icon: "/experience/role-icons/light.png",
         start: { label: "DEC 2021", date: "2021-12" },
         end: { label: "MAR 2023", date: "2023-03" },
         paragraphs: [
@@ -211,10 +216,6 @@ export default function Home() {
   return (
     <main>
       <header className="topbar">
-        <a className="wordmark" href="#top" aria-label="Mert Deniz Örnek — back to top">
-          <span>MD</span>
-          <strong>Mert Deniz Örnek<small>GAME DESIGNER</small></strong>
-        </a>
         <nav id="primary-navigation" className={menuOpen ? "open" : ""} aria-label="Primary navigation">
           <a href="#games" onClick={() => setMenuOpen(false)}>Games</a>
           <a href="#how-i-work" onClick={() => setMenuOpen(false)}>How I Work</a>
@@ -233,23 +234,23 @@ export default function Home() {
         <div className="profile-strip-copy">
           <h1 id="intro-title" lang="tr">Mert<br /><em>Deniz Örnek</em></h1>
           <p>Senior Game Designer with 5+ years of experience, turning intuitive mechanics into engaging systems, meaningful player decisions, and scalable game experiences.</p>
-          <div className="profile-actions">
-            <a href="#games">View selected work <b>↓</b></a>
-            <a href={linkedInUrl} target="_blank" rel="noreferrer">LinkedIn <b>↗</b></a>
-          </div>
         </div>
         <div className="profile-strip-person">
           <div className="profile-portrait">
-            <img src="/mert-deniz-ornek-portrait.png" alt="Mert Deniz Örnek" width={856} height={892} />
+            <img src="/mert-deniz-ornek-illustration.webp" alt="Illustrated portrait of Mert Deniz Örnek" width={1227} height={1282} />
           </div>
-          <div className="profile-strip-contact" aria-label="Contact information">
-            <a href={`mailto:${contactEmail}`}><small>EMAIL</small><strong>{contactEmail}</strong></a>
-            <a href={`tel:${contactPhone}`}><small>PHONE</small><strong>{contactPhone}</strong></a>
-            <span className="profile-location"><small>BASED IN</small><strong>Ankara, Turkey</strong></span>
+          <div className="profile-strip-links">
+            <a className="profile-linkedin" href={linkedInUrl} target="_blank" rel="noreferrer">
+              <img src="/profile-links/linkedin.png" alt="" width={18} height={18} />
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+            <a className="profile-portfolio" href={portfolioUrl} target="_blank" rel="noreferrer">
+              <img src="/profile-links/portfolio.png" alt="" width={18} height={18} />
+              Portfolio <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
         <div className="profile-strip-foot">
-          <span>GAME DESIGN · SYSTEMS · PROTOTYPING</span>
           <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
@@ -357,9 +358,9 @@ export default function Home() {
             <section className="experience-company" key={company}>
               <h3>{company}</h3>
               <div className="experience-roles">
-                {roles.map(({ title, start, end, paragraphs }) => (
+                {roles.map(({ title, icon, start, end, paragraphs }) => (
                   <article className="experience-item" key={start.date}>
-                    <div className="experience-marker" aria-hidden="true" />
+                    <img className="experience-marker" src={icon} alt="" width={44} height={44} loading="lazy" />
                     <header className="experience-meta">
                       <h4>{title}</h4>
                       <span><time dateTime={start.date}>{start.label}</time> – <time dateTime={end.date}>{end.label}</time></span>
@@ -384,8 +385,12 @@ export default function Home() {
 
       <footer id="contact">
         <div className="contact-top"><span>CONTACT</span><span>OPEN TO SELECTED OPPORTUNITIES</span></div>
-        <h2>LET’S MAKE<br /><em>SOMETHING PLAYABLE.</em></h2>
+        <h2>LET’S MAKE<br /><em>SOMETHING PLAYABLE<span className="contact-period">.</span></em></h2>
         <a className="email" href={`mailto:${contactEmail}`}><span>{contactEmail}</span><b>↗</b></a>
+        <dl className="contact-details">
+          <div><dt>Phone</dt><dd><a href={`tel:${contactPhone}`}>{contactPhone}</a></dd></div>
+          <div><dt>Based in</dt><dd>Ankara, Turkey</dd></div>
+        </dl>
         <div className="footer-row">
           <span>© 2026 Mert Deniz Örnek</span>
           <div><a href={linkedInUrl} target="_blank" rel="noreferrer">LINKEDIN</a></div>
