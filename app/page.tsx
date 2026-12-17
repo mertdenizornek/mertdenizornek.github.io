@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 import { HowIWork } from "./how-i-work";
+import { SectionWave } from "./section-wave";
 import { SkillsTools } from "./skills-tools";
 import { SelfDevelopment } from "./self-development";
 
@@ -9,6 +10,16 @@ const contactEmail = "periquitas44@gmail.com";
 const contactPhone = "+905319232697";
 const linkedInUrl = "https://www.linkedin.com/in/mertdenizornek/";
 const portfolioUrl = "https://www.behance.net/gallery/258006177/Game-Design-Portfolio-Mert-Deniz-OErnek-2026";
+
+const navigationLinks = [
+  { id: "games", label: "Games" },
+  { id: "how-i-work", label: "How I Work" },
+  { id: "prototypes", label: "Prototypes" },
+  { id: "self-development", label: "Self Development" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "contact", label: "Contact" },
+];
 
 type Game = {
   number: string;
@@ -217,13 +228,12 @@ export default function Home() {
     <main>
       <header className="topbar">
         <nav id="primary-navigation" className={menuOpen ? "open" : ""} aria-label="Primary navigation">
-          <a href="#games" onClick={() => setMenuOpen(false)}>Games</a>
-          <a href="#how-i-work" onClick={() => setMenuOpen(false)}>How I Work</a>
-          <a href="#prototypes" onClick={() => setMenuOpen(false)}>Prototypes</a>
-          <a href="#self-development" onClick={() => setMenuOpen(false)}>Self Development</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-          <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+          {navigationLinks.map(({ id, label }) => (
+            <a href={`#${id}`} key={id} onClick={() => setMenuOpen(false)}>
+              <img src={`/navigation/${id}.png`} alt="" width={20} height={20} />
+              {label}
+            </a>
+          ))}
         </nav>
         <button className="menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-controls="primary-navigation" aria-expanded={menuOpen}>
           <span /><span />
@@ -250,12 +260,14 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="profile-strip-foot">
-          <span>SCROLL TO EXPLORE ↓</span>
+        <div className="profile-strip-foot" style={{ gap: "1.5ch" }}>
+          <span>SCROLL TO EXPLORE</span>
+          <img src="/scroll-arrow.png" alt="" width={32} height={32} style={{ width: 34.224, height: "auto" }} />
         </div>
       </section>
 
-      <section className="launches" id="games" aria-labelledby="launches-title">
+      <section className="launches wave-section" id="games" aria-labelledby="launches-title">
+        <SectionWave variant="launches" />
         <div className="launches-intro">
           <span>Shipped products / 3 titles</span>
           <h2 id="launches-title">Launches<span>.</span></h2>
@@ -293,7 +305,8 @@ export default function Home() {
 
       <HowIWork />
 
-      <section className="prototypes" id="prototypes">
+      <section className="prototypes wave-section" id="prototypes">
+        <SectionWave variant="prototypes" />
         <div className="prototype-intro">
           <h2>MY<br />PROTOTYPES<span>.</span></h2>
         </div>
@@ -329,7 +342,8 @@ export default function Home() {
       </section>
       <SelfDevelopment />
 
-      <section className="about" id="about">
+      <section className="about wave-section" id="about">
+        <SectionWave variant="about" />
         <div className="about-title">
           <span>ABOUT ME</span>
           <h2>DESIGNER<br /><em>WHO BUILDS.</em></h2>
@@ -347,7 +361,8 @@ export default function Home() {
 
       <SkillsTools />
 
-      <section className="backstory" id="experience">
+      <section className="backstory wave-section" id="experience">
+        <SectionWave variant="experience" />
         <div className="backstory-heading">
           <span>MY EXPERIENCE</span>
           <h2>MY <em>BACKSTORY.</em></h2>
@@ -383,8 +398,9 @@ export default function Home() {
         </div>
       </section>
 
-      <footer id="contact">
-        <div className="contact-top"><span>CONTACT</span><span>OPEN TO SELECTED OPPORTUNITIES</span></div>
+      <footer className="wave-section" id="contact">
+        <SectionWave variant="contact" />
+        <div className="contact-top">CONTACT</div>
         <h2>LET’S MAKE<br /><em>SOMETHING PLAYABLE<span className="contact-period">.</span></em></h2>
         <a className="email" href={`mailto:${contactEmail}`}><span>{contactEmail}</span><b>↗</b></a>
         <dl className="contact-details">
@@ -393,7 +409,6 @@ export default function Home() {
         </dl>
         <div className="footer-row">
           <span>© 2026 Mert Deniz Örnek</span>
-          <div><a href={linkedInUrl} target="_blank" rel="noreferrer">LINKEDIN</a></div>
           <a href="#top">BACK TO TOP ↑</a>
         </div>
       </footer>

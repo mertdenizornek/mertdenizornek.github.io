@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SectionWave } from "./section-wave";
 
 type Gallery = {
   id: string;
@@ -179,7 +180,8 @@ const galleries: Gallery[] = [
 
 export function HowIWork() {
   return (
-    <section className="how-i-work" id="how-i-work" aria-labelledby="how-i-work-title">
+    <section className="how-i-work wave-section" id="how-i-work" aria-labelledby="how-i-work-title">
+      <SectionWave variant="how-i-work" />
       <h2 id="how-i-work-title">How I Work<span>.</span></h2>
       <div className="work-gallery-grid">
         {galleries.map(({ id, title, asset, layout, description, bubbles, images }) => (

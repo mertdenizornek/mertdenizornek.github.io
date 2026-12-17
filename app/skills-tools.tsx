@@ -1,3 +1,5 @@
+import { SectionWave } from "./section-wave";
+
 const tools = [
   { name: "Miro", icon: "miro.png" },
   { name: "Figma", icon: "figma.png" },
@@ -13,7 +15,8 @@ const tools = [
 
 export function SkillsTools() {
   return (
-    <section className="skills-tools" id="skills" aria-labelledby="skills-title">
+    <section className="skills-tools wave-section" id="skills" aria-labelledby="skills-title">
+      <SectionWave variant="skills" />
       <div className="skills-heading">
         <span>MY TOOLKIT</span>
         <h2 id="skills-title">SKILLS <em>&amp; TOOLS.</em></h2>

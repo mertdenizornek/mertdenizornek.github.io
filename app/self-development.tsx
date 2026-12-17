@@ -1,3 +1,5 @@
+import { SectionWave } from "./section-wave";
+
 type PersonalProject = {
   slug: string;
   name: string;
@@ -84,7 +86,8 @@ const personalProjects: PersonalProject[] = [
 
 export function SelfDevelopment() {
   return (
-    <section className="self-development" id="self-development" aria-labelledby="self-development-title">
+    <section className="self-development wave-section" id="self-development" aria-labelledby="self-development-title">
+      <SectionWave variant="self-development" />
       <div className="self-development-heading">
         <span className="self-development-eyebrow">INDEPENDENT PROJECTS</span>
         <h2 id="self-development-title">Self<br />Development<span>.</span></h2>
